@@ -1,60 +1,102 @@
-﻿# CR-1 - Revenue with and without tolls/surcharges
+﻿# CR-1 - Revenue with and without Additional Components
 
-**Request:** Report revenue with and without tolls and surcharges, and the difference per zone.
+## 1. Business Request
 
-## Implementation
+The CR-1 requirement is to report revenue with and without tolls and surcharges, including the difference across airport and non-airport categories and individual pickup zones.
 
-The analysis uses the validated 2025 Yellow Taxi dataset in DuckDB. Two reporting measures are compared:
+## 2. Data and Methodology
 
-- **Revenue without additional components:** `fare_amount + tip_amount`
-- **Revenue inclusive:** Fare, tip, tolls, taxes, extras and applicable surcharges/fees, calculated from available component columns.
+The analysis uses validated 2025 NYC Yellow Taxi trip records stored in the DuckDB analytical warehouse.
 
-The difference between these measures represents the additional components included in the inclusive calculation.
+Two reporting measures are compared:
 
-## Overall comparison
+- Revenue excluding additional components: `fare_amount + tip_amount`
+- Calculated inclusive revenue: fare, tip, tolls, taxes, extras and applicable surcharges and fees.
 
-| Trip category | Trips | Revenue without additional components | Additional components |
-|---|---:|---:|---:|
-| Airport | 3,918,096 | $263,486,598.98 | $48,113,665.62 |
-| Non-airport | 40,267,974 | $757,491,657.25 | $208,280,036.43 |
+Additional components are calculated as:
 
-Airport-category trips account for approximately 8.87% of validated trips. The average additional components per trip were $12.28 for airport-category trips and $5.17 for non-airport trips.
+`Calculated inclusive revenue - Revenue excluding additional components`
 
-## Zone-level analysis
+Missing component values are treated as zero. Calculated inclusive revenue is maintained separately from the original source `total_amount` field.
 
-The warehouse query groups trips by pickup zone and airport classification, retaining groups with at least 10,000 trips.
+## 3. Overall Airport and Non-Airport Comparison
 
-- Zone 138 (Airport) recorded approximately $19.85 million in additional components across 1,225,223 trips.
-- Zone 132 (Airport) recorded approximately $17.65 million in additional components across 1,880,385 trips.
-- Zone 161 (Non-airport) recorded approximately $11.24 million in additional components.
-- Zone 237 (Non-airport) recorded approximately $10.88 million in additional components.
+| Trip category | Trips | Revenue excluding additional components | Additional components | Calculated inclusive revenue |
+|---|---:|---:|---:|---:|
+| Airport | 3,918,096 | $263,486,598.98 | $48,113,665.62 | $311,600,264.60 |
+| Non-airport | 40,267,974 | $757,491,657.25 | $208,280,036.43 | $965,771,693.68 |
+| Total | 44,186,070 | $1,020,978,256.23 | $256,393,702.05 | $1,277,371,958.28 |
 
-Zone 138 (Airport) recorded approximately $16.20 in additional components per trip in this grouping.
+Airport-category trips account for approximately 8.87% of validated trips.
+
+Average additional components per trip:
+- Airport: approximately $12.28
+- Non-airport: approximately $5.17
+
+These averages describe calculated additional components, not profit or driver earnings.
+
+## 4. Airport Classification
+
+The client-defined airport zone IDs are `{1, 132, 138}`.
+
+They were verified against the official NYC TLC Taxi Zone Lookup dataset.
+
+| Zone ID | Airport |
+|---|---|
+| 1 | Newark Airport (EWR) |
+| 132 | JFK Airport |
+| 138 | LaGuardia Airport |
+
+A trip is classified as airport-related when either its pickup or drop-off zone belongs to this set.
+
+## 5. Zone-Level Analysis
+
+The zone-level warehouse analysis groups trips by pickup zone and airport classification, retaining groups with at least 10,000 trips.
+
+| Pickup zone | Classification | Trips | Additional components |
+|---|---|---:|---:|
+| 138 | Airport | 1,225,219 | $19,851,367.16 |
+| 132 | Airport | 1,880,382 | $17,650,479.32 |
+| 161 | Airport | 63,577 | $962,667.70 |
+| 161 | Non-airport | 1,882,672 | $11,241,695.21 |
+| 237 | Airport | 21,229 | $281,663.77 |
+| 237 | Non-airport | 1,977,533 | $10,875,936.43 |
+
+Zone 138 airport-classified pickup trips recorded approximately $16.20 in additional components per trip.
+
+Airport classification considers both pickup and drop-off zones, while the zone grouping uses pickup zones.
 
 The results are saved in `data/warehouse/cr1_zone_revenue.csv`.
 
-Zone names and the airport classification should be verified against the official TLC zone lookup before final reporting.
+## 6. Revenue Reconciliation
 
-## Revenue reconciliation
+| Measure | Amount |
+|---|---:|
+| Calculated inclusive revenue | $1,277,371,958.28 |
+| Source `total_amount` | $1,276,249,659.94 |
+| Difference | $1,122,298.34 |
 
-The calculated sum of revenue components was compared with the original `total_amount` field.
+The calculated component total is approximately $1.12 million higher than the source total.
 
-The comparison identified differences in a number of records. The source `total_amount` was retained without modification, and the calculated component total was kept separate.
+The source `total_amount` is retained without modification. The difference is documented rather than artificially adjusted.
 
-Further investigation and reconciliation details are documented in `docs/revenue_reconciliation.md`.
+Further investigation is documented in `docs/revenue_reconciliation.md`.
 
-## Reporting decision
+## 7. Reporting Decisions
 
-- Keep fare + tip as a separate reporting measure.
-- Keep calculated inclusive revenue as a separate measure.
-- Do not force calculated component revenue to match the source `total_amount`.
-- Clearly document the components included in each measure.
-- Show airport and non-airport categories separately.
+- Report fare plus tip separately.
+- Report calculated inclusive revenue separately.
+- Show additional components as a distinct measure.
+- Compare airport and non-airport categories.
+- Include zone-level results for operational analysis.
+- Preserve the original source `total_amount` for reconciliation.
+- Do not interpret additional components as profit, driver earnings or tolls alone.
 
-## Limitations
+## 8. Limitations
 
-The airport classification is based on whether either pickup or drop-off zone belongs to the provisional airport zone set `{1, 132, 138}`.
-
-The additional-components measure includes taxes, extras, fees, tolls and surcharges; it should not be interpreted as profit, net earnings or tolls alone.
-
-The zone analysis excludes groups with fewer than 10,000 trips. Zone names, lookup verification and dashboard integration remain pending.
+- Airport classification follows the client-defined zone rule.
+- Additional components combine tolls, taxes, extras, fees and surcharges.
+- Calculated inclusive revenue may differ from source `total_amount`.
+- Zone-level analysis uses pickup zones and the documented trip classification.
+- The analysis uses NYC Yellow Taxi records as a proxy dataset for the Kestrel Gate Transfers Phase 1 operations analytics exercise.
+- Trip demand does not directly measure vehicle availability or actual fleet utilisation.

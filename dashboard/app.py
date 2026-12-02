@@ -132,7 +132,7 @@ col2.metric("Airport Trips", f"{airport_trips:,}")
 col3.metric("Non-Airport Trips", f"{non_airport_trips:,}")
 
 st.subheader("Trip Summary by Airport Classification")
-st.dataframe(summary, use_container_width=True, hide_index=True)
+st.dataframe(summary, width="stretch", hide_index=True)
 
 
 st.subheader("2. Hourly Demand Analysis")
@@ -295,7 +295,7 @@ st.write("Revenue comparison by airport classification")
 
 st.dataframe(
     revenue_summary,
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
@@ -323,7 +323,7 @@ cr1_zones = con.execute(
 
 st.dataframe(
     cr1_zones,
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
@@ -333,3 +333,4 @@ st.divider()
 st.caption(
     "FleetSense Phase 1 | Data Foundation and Operations Analytics"
 )
+
