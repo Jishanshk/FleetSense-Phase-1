@@ -1,5 +1,5 @@
-
-# FleetSense Phase 1 — Kestrel Gate Transfers
+﻿
+# FleetSense Phase 1 â€” Kestrel Gate Transfers
 
 ## Project Overview
 
@@ -21,7 +21,7 @@ The project uses NYC Yellow Taxi trip data to build a reliable data pipeline, va
 ## Dataset
 
 - Source: NYC TLC Yellow Taxi Trip Records
-- Period: January 2025 – December 2025
+- Period: January 2025 â€“ December 2025
 - Data format: Parquet
 - Zone lookup: NYC Taxi Zone lookup dataset
 
@@ -52,33 +52,33 @@ Airport and non-airport demand are separated in the analytical outputs.
 
 ```text
 FleetSense_starter/
-│
-├── dashboard/
-│   └── app.py
-│
-├── docs/
-│
-├── metrics/
-│
-├── pipeline/
-│   ├── ingest.py
-│   ├── validate.py
-│   └── build_warehouse.py
-│
-├── sql/
-│
-├── tests/
-│
-├── data/
-│   ├── raw/
-│   ├── clean/
-│   ├── quarantine/
-│   └── warehouse/
-│
-├── requirements.txt
-├── Makefile
-├── .gitignore
-└── README.md
+â”‚
+â”œâ”€â”€ dashboard/
+â”‚   â””â”€â”€ app.py
+â”‚
+â”œâ”€â”€ docs/
+â”‚
+â”œâ”€â”€ metrics/
+â”‚
+â”œâ”€â”€ pipeline/
+â”‚   â”œâ”€â”€ ingest.py
+â”‚   â”œâ”€â”€ validate.py
+â”‚   â””â”€â”€ build_warehouse.py
+â”‚
+â”œâ”€â”€ sql/
+â”‚
+â”œâ”€â”€ tests/
+â”‚
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ raw/
+â”‚   â”œâ”€â”€ clean/
+â”‚   â”œâ”€â”€ quarantine/
+â”‚   â””â”€â”€ warehouse/
+â”‚
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ Makefile
+â”œâ”€â”€ .gitignore
+â””â”€â”€ README.md
 ```
 
 ## Data Pipeline
@@ -204,22 +204,29 @@ The input, clean and quarantine counts are reconciled during monthly validation.
 
 ## Development Status
 
+### Completed
 - [x] Project environment setup
-- [x] Download 2025 Yellow Taxi data
-- [x] Data validation pipeline
+- [x] Download and process 2025 Yellow Taxi data
+- [x] Monthly data ingestion pipeline
+- [x] Incremental loading and duplicate prevention
+- [x] Data schema and quality validation
 - [x] Clean and quarantine outputs
 - [x] DuckDB warehouse foundation
 - [x] Hourly demand table
 - [x] Zone summary table
-- [ ] Metric definitions and verification
-- [ ] Airport zone mapping verification
-- [ ] Complete seasonality and zone analysis
-- [ ] Congestion revenue change request (CR-1)
-- [ ] Dashboard completion
-- [ ] Dashboard deployment
-- [ ] Final analytical report
-- [ ] Project review and presentation
+- [x] Airport zone mapping verification
+- [x] CR-1 revenue calculations and automated tests
+- [x] Dashboard implementation
 
+### Remaining
+- [ ] Final metric definitions and documentation review
+- [ ] Complete seasonality and zone analysis
+- [ ] Verify dashboard outputs and capture screenshots
+- [ ] Dashboard deployment
+- [ ] Final 25–30 page analytical report
+- [ ] Three business recommendations
+- [ ] Release notes and project runbook
+- [ ] Final project review and presentation
 ## Data Storage
 
 Raw data, cleaned data, quarantined records and warehouse files are stored locally and excluded from Git version control.
@@ -227,3 +234,4 @@ Raw data, cleaned data, quarantined records and warehouse files are stored local
 ## Project Scope
 
 This project is developed for the Phase 1 operations analytics requirements of Kestrel Gate Transfers using NYC Yellow Taxi data.
+
