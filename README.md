@@ -196,8 +196,8 @@ The validation pipeline processes monthly source files and separates valid recor
 | Metric | Value |
 |---|---:|
 | Total input records | 48,722,602 |
-| Validated clean records | 44,186,099 |
-| Quarantined records | 4,536,503 |
+| Validated clean records | 44,186,070 |
+| Quarantined records | 4,536,532 |
 | Clean data rate | ~90.69% |
 
 The input, clean and quarantine counts are reconciled during monthly validation.

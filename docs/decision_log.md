@@ -6,3 +6,4 @@
 4. **Template client mismatch:** Project is customized for Kestrel Gate Transfers; generic MetroCab mention is considered template wording.
 5. **CR-1 definition:** Compare revenue including tolls/surcharges/fee components to fare + tip. Explicit component definitions are documented; revise if mentor/client defines revenue differently.
 6. **Quarantine:** Invalid records are retained in separate Parquet outputs with reason codes; not silently dropped.
+7. **Airport zone lookup verification:** Verified client-defined airport zone IDs {1, 132, 138} against the official NYC TLC Taxi Zone Lookup CSV. The corresponding zones are Newark Airport, JFK Airport and LaGuardia Airport.

@@ -11,3 +11,9 @@ data/warehouse/*
 .env
 .streamlit/secrets.toml
 .DS_Store
+
+# Keep reference lookup and small test fixtures in Git
+!data/reference/
+!data/reference/**
+!data/test_fixtures/
+!data/test_fixtures/**
