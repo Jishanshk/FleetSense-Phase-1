@@ -68,6 +68,7 @@ FleetSense_starter/
 |   |-- raw/
 
 ```
+
 ## Dashboard Screenshots
 
 The FleetSense dashboard provides four sections for monitoring operational demand and revenue-related metrics.
