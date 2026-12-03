@@ -1,4 +1,4 @@
-# FleetSense Phase 1 - Kestrel Gate Transfers
+﻿# FleetSense Phase 1 - Kestrel Gate Transfers
 
 ## Project Overview
 
@@ -66,4 +66,32 @@ FleetSense_starter/
 |-- tests/
 |-- data/
 |   |-- raw/
-|   |--
+
+```
+## Dashboard Screenshots
+
+The FleetSense dashboard provides four sections for monitoring operational demand and revenue-related metrics.
+
+### 1. Operations Overview
+
+Displays total trips, airport trips and non-airport trips.
+
+![Operations Overview](docs/screenshots/Operation%20Overview.jpeg)
+
+### 2. Hourly Demand Analysis
+
+Shows hourly trip demand and compares airport and non-airport activity.
+
+![Hourly Demand Analysis](docs/screenshots/Hourly%20Demand%20Analysis.jpeg)
+
+### 3. Zone-Level Operations Analysis
+
+Highlights the top 15 pickup-zone demand groups.
+
+![Zone-Level Operations Analysis](docs/screenshots/Zone-Level%20Operation%20Analysis.jpeg)
+
+### 4. CR-1 Revenue Analysis
+
+Compares CR-1 revenue across airport classifications and pickup zones.
+
+![CR-1 Revenue Analysis](docs/screenshots/CR-1%20Revenue%20Analysis.jpeg)
